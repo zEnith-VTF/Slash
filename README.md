@@ -1,7 +1,30 @@
 # Slash
 
-Slash 是基于 Unreal Engine 5.4 的 C++ 项目。这个仓库包含项目源码、配置和 Visual Studio Tools 插件源码。
+[English](README.md) · [简体中文](README_ZH.md)
 
-本仓库不包含 `Content/` 和 `Assets/`。现有项目中的地图、蓝图和其他资源需要从有权访问的项目副本还原到原路径。`Config/DefaultEngine.ini` 中启用的默认地图是 `/Game/Maps/SlashOpenMaps`；没有这些资源时，克隆后无法直接运行当前关卡。
+A third-person action-adventure C++ project built with **Unreal Engine 5.4**. This repository contains the project C++ source code, configuration files (`Config/`), and Visual Studio Tools plugin source.
 
-在 Windows 上准备 Unreal Engine 5.4 和 Visual Studio C++ 工具链。资源还原后，右键点击 `Slash.uproject` 并生成 Visual Studio 项目文件，再使用 `Development Editor | Win64` 配置编译 `SlashEditor`，然后打开 `Slash.uproject`。
+## Source Structure
+
+- `Source/Slash/Public/Characters` — Player character (`SlashCharacter`), base character class (`BaseCharacter`), states, and `SlashAnimInstance`
+- `Source/Slash/Public/Enemy` — Enemy AI, combat behavior, and patrol/chase logic
+- `Source/Slash/Public/Items` — Interactable items, melee `Weapons`, `Souls`, and `Treasure`
+- `Source/Slash/Public/Components` — `AttributeComponent` (health, stamina, gold, souls)
+- `Source/Slash/Public/Breakable` — Destructible world props and loot spawning
+- `Source/Slash/Public/HUD` — UMG HUD and player overlay widgets
+- `Source/Slash/Public/Interfaces` — Shared combat and pickup interfaces
+- `Source/Slash/Public/Pawn` — Controllable pawn classes
+
+Enabled UE plugins include `MotionWarping`, `HairStrands`, `AlembicHairImporter`, `ModelingToolsEditorMode`, and `VisualStudioTools`.
+
+## Assets Notice
+
+This repository intentionally excludes `Content/` and `Assets/`. Maps, Blueprints, meshes, and animations must be restored to their original paths from an authorized project copy. The default startup map in `Config/DefaultEngine.ini` is `/Game/Maps/SlashOpenMaps`; without those binary assets, the level cannot be opened directly after cloning.
+
+## Build & Setup (Windows)
+
+1. Install **Unreal Engine 5.4** and the **Visual Studio C++ game development toolchain**.
+2. Restore `Content/` and `Assets/` to the project root.
+3. Right-click `Slash.uproject` and select **Generate Visual Studio project files**.
+4. Build the `SlashEditor` target using the `Development Editor | Win64` configuration.
+5. Launch `Slash.uproject`.
